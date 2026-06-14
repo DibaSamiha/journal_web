@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Journal</title>
+</head>
+<body>
+
+    <h1>My Weekly Journal</h1>
+
+    <form method="POST">
+        <label>Day:</label>
+        <select name="day">
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+        </select>
+
+        <br><br>
+
+        <label>Task:</label>
+        <input type="text" name="task" required>
+
+        <br><br>
+
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Entries</h2>
+
+    <ul>
+        {% for entry in journal %}
+            <li>{{ entry.day }}: {{ entry.task }}</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
